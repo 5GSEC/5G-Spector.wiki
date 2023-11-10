@@ -291,7 +291,6 @@ To verify the RAN has been deployed and communicating with the nRT-RIC, you shou
 [RIC_AGENT]   Send SCTP data, ranid:0, assoc_id:19, len:406
 [RIC_AGENT]   [SECSM] Total UE: 0
 [RIC_AGENT]   [2023/8/28 | 2:9:32] ----  Sending KPM RIC Indication, timer_id 600244270 function_id 1---------
-
 ```
 
 
@@ -580,7 +579,6 @@ Run attack (`VAR` can be selected from 1-6)
 
 ```
 ./run_attack.sh --dnlink-dos-attack <VAR>
-
 ```
 
 Detection log example
@@ -627,7 +625,6 @@ Run attack (`VAR` can be selected from 1-5)
 
 ```
 ./run_attack.sh --dnlink-imsi-extr <VAR>
-
 ```
 
 Detection log example
