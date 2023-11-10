@@ -6,7 +6,7 @@ This page presents an artifact of 5G-Spector running in a simulated LTE network,
 * [Deployment](#deployment)
 * [Evaluation](#evaluation)
 * [Troubleshooting](#troubleshooting)
-* [4G vs. 5G](#4G-vs.-5G)
+* [4G vs. 5G](#4G-vs-5G)
 
 ## Prerequisite
 
