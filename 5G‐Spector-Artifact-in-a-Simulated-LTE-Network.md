@@ -1,5 +1,13 @@
 This page presents an artifact of 5G-Spector running in a simulated LTE network, with a VM-based deployment and detailed steps to run 5G-Spector and verify its capability of detecting attacks.
 
+## Table of Contents
+
+* [Prerequisite](#prerequisite)
+* [Deployment](#deployment)
+* [Evaluation](#evaluation)
+* [Troubleshooting](#troubleshooting)
+* [4G vs. 5G](#4G-vs.-5G)
+
 ## Prerequisite
 
 The current deployment of 5G-Spector demands very complex software dependencies (e.g., specific versions of OAI and SD-RAN). To save your time and make 5G-Spector reproducible, we have prepared a pre-built VM image involving a working environment for 5G-Spector with all necessary dependencies.
