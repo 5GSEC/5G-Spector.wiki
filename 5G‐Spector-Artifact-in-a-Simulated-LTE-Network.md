@@ -17,9 +17,9 @@ The only prerequisite for this artifact is a commodity Linux machine. It's recom
 
 ### Download our prepared VM image
 
-Our artifact can be downloaded via a [shared link](
-https://buckeyemailosu-my.sharepoint.com/:f:/g/personal/wen_423_buckeyemail_osu_edu/Es9Joq1JCRVIpz6nw6jOTxABHLkBZf9rY9RHijiR1jxICg?e=h57s7c
-)
+Our artifact can be downloaded via a [shared link](https://zenodo.org/records/10127746)
+
+[Alternative source](https://buckeyemailosu-my.sharepoint.com/:f:/g/personal/wen_423_buckeyemail_osu_edu/Es9Joq1JCRVIpz6nw6jOTxABHLkBZf9rY9RHijiR1jxICg?e=h57s7c) to download the image
 
 After the artifact is downloaded, verify its integrity
 
