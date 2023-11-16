@@ -1,4 +1,7 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10127746.svg)](https://doi.org/10.5281/zenodo.10127746)
+
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10145006.svg)](https://doi.org/10.5281/zenodo.10145006)
+
 
 This page presents an artifact of 5G-Spector running in a simulated LTE network, with a VM-based deployment and detailed steps to run 5G-Spector and verify its capability of detecting attacks.
 
@@ -19,7 +22,7 @@ The only prerequisite for this artifact is a commodity Linux machine. It's recom
 
 ### Download our prepared VM image
 
-Our artifact can be downloaded via a [shared link](https://zenodo.org/records/10127746)
+Our artifact can be downloaded via a [shared link](https://zenodo.org/records/10145006)
 
 [Alternative source](https://buckeyemailosu-my.sharepoint.com/:f:/g/personal/wen_423_buckeyemail_osu_edu/Es9Joq1JCRVIpz6nw6jOTxABHLkBZf9rY9RHijiR1jxICg?e=h57s7c) to download the image
 
