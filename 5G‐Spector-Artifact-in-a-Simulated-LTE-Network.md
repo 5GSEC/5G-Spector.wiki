@@ -17,7 +17,11 @@ This page presents an artifact of 5G-Spector running in a simulated LTE network,
 
 The current deployment of 5G-Spector demands very complex software dependencies (e.g., specific versions of OAI and SD-RAN). To save your time and make 5G-Spector reproducible, we have prepared a pre-built VM image involving a working environment for 5G-Spector with all necessary dependencies.
 
-The only prerequisite for this artifact is a commodity Linux machine. It's recommended that your machine has at least 100GB free storage before deployment.
+### Hardware dependencies
+
+The only prerequisite for this artifact is a commodity Linux machine. It's recommended that your machine has at least 100GB of free storage before deployment.
+
+According to our paper, the original evaluation of 5G-Spector was conducted with a host machine (Ubuntu 18.04 OS) equipped with 12 Intel i7-8700 cores and 32GB RAM.
 
 
 ### Download our prepared VM image
@@ -470,7 +474,9 @@ The MobiFlow logs present the fine-grained state transition of the UE's control 
 
 ### Attack Detection
 
-This section provides the instructions to evaluate 5G-Spector's detection capability against the attacks mentioned in the paper. In summary, there are 7 types of L3 attacks we are able to simulate, from which we further derive 11 new variants. As a result, there are **18** attack instances in total. For detailed descriptions of the attacks, please refer to our paper and the original papers. 
+This section provides the instructions to evaluate the major claim of the 5G-Spector paper that it is able to detect 7 types of known L3 attacks from the previous literature and 11 unknown variants derived from these attacks. As a result, there are **18** attack instances in total in this evaluation. For detailed descriptions of the attacks, please refer to our original paper. 
+
+For the remaining claims in the paper (scalability, performance, and overhead), this artifact does not provide corresponding evaluation instructions, due to the difficulty of reproduction with timing and environment issues.
 
 Before attack evaluation, please ensure the VM is in the evaluation state (i.e., with OMEC core, ONOS RIC, and xApp up and running). Stop the eNB and UEs if you are running any of them. It is recommended to do a fresh restart of the eNB with `~/run_enb.sh` before evaluating each attack.
 
