@@ -1,9 +1,7 @@
 
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10145006.svg)](https://doi.org/10.5281/zenodo.10145006)
-
-
 This page presents an artifact of 5G-Spector running in a simulated LTE network, with a VM-based deployment and detailed steps to run 5G-Spector and verify its capability of detecting attacks.
+
+To learn more about 5G-Spector, please visit the GitHub main repository at: https://github.com/5GSEC/5G-Spector or read our NDSS'24 paper https://web.cse.ohio-state.edu/~wen.423/papers/5G-Spector-NDSS24.pdf
 
 ## Table of Contents
 
@@ -26,7 +24,7 @@ According to our paper, the original evaluation of 5G-Spector was conducted with
 
 ### Download our prepared VM image
 
-Our artifact can be downloaded via a [shared link](https://zenodo.org/records/10145006)
+Our artifact can be downloaded via a [shared link](https://zenodo.org/records/10154551)
 
 [Alternative source](https://buckeyemailosu-my.sharepoint.com/:f:/g/personal/wen_423_buckeyemail_osu_edu/Es9Joq1JCRVIpz6nw6jOTxABHLkBZf9rY9RHijiR1jxICg?e=h57s7c) to download the image
 
@@ -476,7 +474,7 @@ The MobiFlow logs present the fine-grained state transition of the UE's control 
 
 This section provides the instructions to evaluate the major claim of the 5G-Spector paper that it is able to detect 7 types of known L3 attacks from the previous literature and 11 unknown variants derived from these attacks. As a result, there are **18** attack instances in total in this evaluation. For detailed descriptions of the attacks, please refer to our original paper. 
 
-For the remaining claims in the paper (scalability, performance, and overhead), this artifact does not provide corresponding evaluation instructions, due to the difficulty of reproduction with timing and environment issues.
+For the remaining claims in the paper (scalability, performance, and overhead), this artifact does not provide corresponding evaluation instructions, due to the difficulty of reproduction with limited time and specific hardware dependency.
 
 Before attack evaluation, please ensure the VM is in the evaluation state (i.e., with OMEC core, ONOS RIC, and xApp up and running). Stop the eNB and UEs if you are running any of them. It is recommended to do a fresh restart of the eNB with `~/run_enb.sh` before evaluating each attack.
 
@@ -540,7 +538,7 @@ Detection log example
 }
 ```
 
-The docker compose yaml file is presented in `~/blind_dos/docker-compose.yaml` that describes how the two UEs are configured. To save time, we have included the precompiled UE docker image `oai-lteue:latest`. 
+The docker-compose yaml file is presented in `~/blind_dos/docker-compose.yaml` that describes how the two UEs are configured. To save time, we have included the precompiled UE docker image `oai-lteue:latest`. 
 
 By default, the `docker-compose.yaml` has configured the correct address for the two UEs to connect to the eNB's RF Simulator, i.e., `RFSIMULATOR: 192.168.251.4`. In case the address has shifted in a new deployment, please make sure this address matches the `enb` interface address:
 
@@ -747,6 +745,6 @@ Please ignore this error as it won't actually fail the deployment.
 
 ## 4G vs. 5G
 
-As you may have realized, the artifact uses a LTE (4G) network to demonstrate 5G-Spector instead of a real 5G network. This is due to multiple considerations: (1) the RRC / NAS protocols and attacks covered are appliable to both LTE and 5G, (2) SD-RAN and OMEC core has better compatibility with the LTE network on OAI, (3) the original attack descriptions are based on LTE and thus it is more convenient to implement them in LTE. 
+As you may have realized, the artifact uses an LTE (4G) network to demonstrate 5G-Spector instead of a real 5G network. This is due to multiple considerations: (1) the RRC / NAS protocols and attacks covered are appliable to both LTE and 5G, (2) SD-RAN and OMEC core has better compatibility with the LTE network on OAI, (3) the original attack descriptions are based on LTE and thus it is more convenient to implement them in LTE. 
 
 Nevertheless, we have successfully integrated 5G-Spector into a 5G SA network, with enhanced RIC agent support for OAI 5G RAN implementation and the ONOS RIC. We are working towards a functional 5G SA prototype.
