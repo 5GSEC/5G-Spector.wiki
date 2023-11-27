@@ -3,6 +3,10 @@ This page presents an artifact of 5G-Spector running in a simulated LTE network,
 
 To learn more about 5G-Spector, please visit the GitHub main repository at: https://github.com/5GSEC/5G-Spector or read our NDSS'24 paper https://web.cse.ohio-state.edu/~wen.423/papers/5G-Spector-NDSS24.pdf
 
+5G-Spector has passed the NDSS'24 artifact evaluation and is awarded all badges (available, functional, and reproduced).
+
+[<img src="https://github.com/5GSEC/5G-Spector/blob/main/figure/badge-AFR.png" width="150" />](https://github.com/5GSEC/5G-Spector/blob/main/figure/badge-AFR.png)
+
 ## Table of Contents
 
 * [Prerequisite](#prerequisite)
