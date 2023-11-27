@@ -114,6 +114,7 @@ Clean up everything first
 Deploy the OMEC core
 
 ```
+sudo /usr/share/openvswitch/scripts/ovs-ctl start
 make omec
 ```
 
