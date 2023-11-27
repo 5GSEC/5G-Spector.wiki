@@ -105,7 +105,7 @@ Before deployment, prepare the working directory
 
 Clean up everything first
 
-```make rese-test```
+```make reset-test```
 
 Deploy the OMEC core
 
