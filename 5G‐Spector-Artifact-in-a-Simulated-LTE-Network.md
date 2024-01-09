@@ -749,8 +749,9 @@ Please ignore this error as it won't actually fail the deployment.
 
 ### Illegal Instruction Error
 
+If you encounter the below error while executing the OAI eNB or UE:
+
 ```
-vagrant@5g-spector:~/OAI-5G/cmake_targets/ran_build/build$ sudo ./lte-softmodem -O ~/enb.conf --rfsim 
 CMDLINE: "./lte-softmodem" "-O" "/home/vagrant/enb.conf" "--rfsim" 
 [CONFIG] get parameters from libconfig /home/vagrant/enb.conf [LIBCONFIG] Path for include directive set to: /home/vagrant
 [CONFIG] function config_libconfig_init returned 0
