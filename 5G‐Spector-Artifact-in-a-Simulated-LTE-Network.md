@@ -746,6 +746,25 @@ error: no matching resources found
 ```
 
 Please ignore this error as it won't actually fail the deployment.
+
+### Illegal Instruction Error
+
+```
+vagrant@5g-spector:~/OAI-5G/cmake_targets/ran_build/build$ sudo ./lte-softmodem -O ~/enb.conf --rfsim 
+CMDLINE: "./lte-softmodem" "-O" "/home/vagrant/enb.conf" "--rfsim" 
+[CONFIG] get parameters from libconfig /home/vagrant/enb.conf [LIBCONFIG] Path for include directive set to: /home/vagrant
+[CONFIG] function config_libconfig_init returned 0
+[CONFIG] config module libconfig loaded
+Illegal instruction
+```
+
+Try to recompile the OAI binaries from scratch:
+
+
+```
+cd ~/OAI-5G/cmake_targets
+./build_oai -c --eNB --UE --build-ric-agent -w SIMU --ninja --noavx512
+```
  
 
 ## 4G vs. 5G
