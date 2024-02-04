@@ -328,7 +328,7 @@ git clone https://github.com/5GSEC/MobiFlow-Auditor.git
 Build the xApp docker container:
 
 ```
-cd mobi-expert-xapp
+cd MobiFlow-Auditor
 ./build.sh
 ```
 
