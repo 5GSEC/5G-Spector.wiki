@@ -42,6 +42,10 @@ By default, the above directories will work on Colosseum. But if you use this sc
 
 The remaining files under the colosseum folder (`run_rf.sh` `set_ip_in_conf.sh` `set_route_to_cn.py`) are only for setting up Colosseum-specific network settings.
 
+### MobiFlow-Auditor xApp
+
+MobiFlow Auditor is an O-RAN compliant xApp aiming to support fine-grained and security-aware statistics monitoring over the RAN data plane, which is not solved by the default O-RAN standard and service models. It drives further security analyses on the nRT-RIC such as MobiExpert's signature analysis and other potential AI / ML applications. The source code has been released at: https://github.com/5GSEC/MobiFlow-Auditor.
+
 
 ### MobiExpert xApp
 
