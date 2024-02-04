@@ -234,7 +234,7 @@ Logs and pcaps of each run will be saved at: `/logs/`. The configs of the UEs ar
 To verify the UE's data traffic, use the created tunnel `oaitun_ue1`:
 
 ```
-ping -I oaitun_ue1 -c 10 www.lemonde.fr
+$ ping -I oaitun_ue1 -c 10 www.lemonde.fr
 PING lemonde.map.fastly.net (146.75.82.217) from 12.1.1.5 oaitun_ue1: 56(84) bytes of data.
 64 bytes from 146.75.82.217 (146.75.82.217): icmp_seq=1 ttl=49 time=19.6 ms
 64 bytes from 146.75.82.217 (146.75.82.217): icmp_seq=2 ttl=49 time=20.8 ms
@@ -312,7 +312,7 @@ After the update, the previous error message in the gNB log should be gone. Inst
 
 ### Step 4 Deploy 5G-Spector
 
-Create local docker registry to host the built xApp containers:
+Create a local docker registry to host the built xApp containers:
 
 ```
 docker run -d -p 5000:5000 --restart=always --name registry registry:2
@@ -341,6 +341,7 @@ Deploy the xApp to the `riab` RIC namespace:
 Successful xApp deployment will show the following repeated log entries:
 
 ```
+$ kubectl logs $(kubectl get pods -o name -n riab | grep "mobiflow-auditor") -n riab -c mobiflow-auditor
 INFO 2024-01-30 13:16:24 web_log.py:206] 192.168.121.113 [30/Jan/2024:13:16:24 +0000] "GET /status HTTP/1.1" 200 180 "-" "kube-probe/1.23"
 INFO 2024-01-30 13:16:24 web_log.py:206] 192.168.121.113 [30/Jan/2024:13:16:24 +0000] "GET /status HTTP/1.1" 200 180 "-" "kube-probe/1.23"
 ...
@@ -378,6 +379,7 @@ Please make sure the MobiFlow-Auditor xApp is up and running. Deploy the xApp to
 Successful xApp deployment will show the following logs:
 
 ```
+$ kubectl logs $(kubectl get pods -o name -n riab | grep "mobi-expert") -n riab -c mobi-expert-xapp
 INFO 2024-01-30 13:16:17 mobiflow_reader.py:18] [App] MobiFlow RPC server config mobiflow-auditor.riab.svc.cluster.local:50051 interval 500
 INFO 2024-01-30 13:16:17 mobiflow_reader.py:22] [App] Starting MobiFlow reading thread
 INFO 2024-01-30 13:16:17 mobiflow_reader.py:26] [App] Starting Maintenance thread
