@@ -246,7 +246,7 @@ PING lemonde.map.fastly.net (146.75.82.217) from 12.1.1.5 oaitun_ue1: 56(84) byt
 
 ### Step 3 Deploy the nRT-RIC
 
-Pull the SD-RAN in a Box repo:
+Pull the SD-RAN RIAB repo:
 
 ```
 git clone https://github.com/onosproject/sdran-in-a-box
