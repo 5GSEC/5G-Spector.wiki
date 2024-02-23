@@ -250,7 +250,7 @@ Pull the SD-RAN RIAB repo:
 git clone https://github.com/onosproject/sdran-in-a-box
 ```
 
-#### Deploy nRT-RIC
+#### 3.1 Deploy nRT-RIC
 
 ```
 cd sdran-in-a-box
@@ -277,7 +277,7 @@ sd-ran-consensus-2             1/1     Running   0          2m25s
 
 To undeploy, simply `make reset-ric`, or `make reset-test` to clean the whole environment.
 
-#### Update gNB config
+#### 3.2 Update gNB config
 
 Exit the running gNB and nrUE. Update the `gnb.conf` config file in `OAI-5G-Docker/nr-rfsim`:
 
@@ -317,7 +317,7 @@ docker run -d -p 5000:5000 --restart=always --name registry registry:2
 ```
 
 
-#### Deploy the MobiFlow Auditor xApp
+#### 4.1 Deploy the MobiFlow Auditor xApp
 
 ```
 git clone https://github.com/5GSEC/MobiFlow-Auditor.git
@@ -354,7 +354,7 @@ To undeploy the xApp:
 For details, visit https://github.com/5GSEC/MobiFlow-Auditor
 
 
-#### Deploy the MobiExpert xApp
+#### 4.2 Deploy the MobiExpert xApp
 
 Please make sure the MobiFlow Auditor xApp is deployed and running beforehand.
 
@@ -397,15 +397,10 @@ For details, visit https://github.com/5GSEC/MobieXpert
 After MobiFlow-Auditor and MobiExpert have been deployed, you may refer to the previous tutorials to deploy and test them with OAI gNB and nrUEs to generate real cellular traffic. You may also perform exploitation testing.
 
 
-
-### Step 5 Exploitation Testing
-
-Refer to [Exploitation Testing](#Exploitation-Testing)
-
-
-### Step 6 Programming the MobiExpert xApp with P-BEST
+### Step 5 Programming the MobiExpert xApp with P-BEST
 
 Please refer to https://github.com/5GSEC/MobieXpert to learn about how to program L3 IDS signatures with P-BEST.
+
 
 ## IV. Deploy a 5G network w/ SDRs (USRP B210s)
 
