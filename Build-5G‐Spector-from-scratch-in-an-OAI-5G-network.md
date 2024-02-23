@@ -44,14 +44,12 @@ The remaining files under the colosseum folder (`run_rf.sh` `set_ip_in_conf.sh` 
 
 ### MobiFlow-Auditor xApp
 
-MobiFlow Auditor is an O-RAN compliant xApp aiming to support fine-grained and security-aware statistics monitoring over the RAN data plane, which is not solved by the default O-RAN standard and service models. It drives further security analyses on the nRT-RIC such as MobiExpert's signature analysis and other potential AI / ML applications. The source code has been released at: https://github.com/5GSEC/MobiFlow-Auditor.
+[MobiFlow Auditor](https://github.com/5GSEC/MobiFlow-Auditor) is an O-RAN compliant xApp aiming to support fine-grained and security-aware statistics monitoring over the RAN data plane, which is not solved by the default O-RAN standard and service models. It drives further security analyses on the nRT-RIC such as MobiExpert's signature analysis and other potential AI / ML applications.
 
 
 ### MobiExpert xApp
 
-(Source Code To be Released Soon)
-
-Please refer to the repository (https://github.com/5GSEC/mobi-expert-xapp#install-the-mobiexpert-xapp) and the 5G-Spector paper for details (https://web.cse.ohio-state.edu/~wen.423/papers/5G-Spector-NDSS24.pdf).
+[The MobieXpert xApp](https://github.com/5GSEC/MobieXpert) functions as an L3 exploit detection engine that allows efficient programming of cellular attack signatures. MobieXpert’s design is based on the Production-Based Expert System Toolset ([P-BEST](https://ieeexplore.ieee.org/document/766911)) language, which has been widely used for decades in stateful intrusion detection. With MobieXpert, network operators can program stateful production-based IDS rules for detecting a wide range of cellular L3 attacks.
 
 
 ## II. Deploy an LTE network w/ RF simulation and 5G-Spector
@@ -358,15 +356,16 @@ For details, visit https://github.com/5GSEC/MobiFlow-Auditor
 
 #### Deploy the MobiExpert xApp
 
+Please make sure the MobiFlow Auditor xApp is deployed and running beforehand.
+
 ```
-git clone https://github.com/5GSEC/mobi-expert-xapp.git
+git clone https://github.com/5GSEC/MobieXpert
 ```
 
 Build the xApp docker container:
 
 ```
-cd mobi-expert-xapp
-git checkout pbest
+cd MobieXpert
 ./build.sh
 ```
 
@@ -393,9 +392,9 @@ To undeploy the xApp:
 ./uninstall_xapp.sh
 ```
 
-For details, visit https://github.com/5GSEC/mobi-expert-xapp
+For details, visit https://github.com/5GSEC/MobieXpert
 
-After MobiFlow-Auditor and MobiExpert has been deployed, you may refer to the previous tutorials to deploy and test them with OAI gNB and nrUEs to generate real cellular traffic. You may also perform exploitation testing.
+After MobiFlow-Auditor and MobiExpert have been deployed, you may refer to the previous tutorials to deploy and test them with OAI gNB and nrUEs to generate real cellular traffic. You may also perform exploitation testing.
 
 
 
@@ -404,8 +403,9 @@ After MobiFlow-Auditor and MobiExpert has been deployed, you may refer to the pr
 Refer to [Exploitation Testing](#Exploitation-Testing)
 
 
-### Step 6 Programming the MobiExpert xApp with P-Best
+### Step 6 Programming the MobiExpert xApp with P-BEST
 
+Please refer to https://github.com/5GSEC/MobieXpert to learn about how to program L3 IDS signatures with P-BEST.
 
 ## IV. Deploy a 5G network w/ SDRs (USRP B210s)
 
