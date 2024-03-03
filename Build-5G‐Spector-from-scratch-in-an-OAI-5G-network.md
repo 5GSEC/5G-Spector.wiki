@@ -296,7 +296,24 @@ Replace the `remote_ipv4_addr` value with the address of the `onos-e2t` pod, whi
 kubectl get po -n riab -o wide | grep onos-e2t | awk '{print $6}'
 ```
 
-After the update, the previous error message in the gNB log should be gone. Instead, you will see the following logs indicating successful connection to the RIC:
+You also need to replace `local_s_address` with your host IP address (**Important**: this will keep alive the SCTP connections for E2): 
+
+```
+local_s_address  = <YOUR_HOST_IP_ADDR>
+```
+
+For example, you can use `ifconfig` to obtain the desired IP address (`192.168.121.113` from below):
+
+```
+$ifconfig
+...
+eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.121.113  netmask 255.255.255.0  broadcast 192.168.121.255
+        inet6 fe80::5054:ff:fe28:7f23  prefixlen 64  scopeid 0x20<link>
+...
+```
+
+After the update, the previous error message in the gNB log should be gone. Instead, you will see the following logs indicating a successful connection to the RIC:
 
 ```
 [RIC_AGENT]   ranid 0 connecting to RIC at 192.168.84.148:36421 with IP 192.168.200.21 (my addr: 192.168.200.21)
@@ -306,7 +323,6 @@ After the update, the previous error message in the gNB log should be gone. Inst
 [RIC_AGENT]   decoded successful outcome E2SetupResponse (1)
 ...
 ```
-
 
 ### Step 4 Deploy 5G-Spector
 
@@ -340,9 +356,10 @@ Successful xApp deployment will show the following repeated log entries:
 
 ```
 $ kubectl logs $(kubectl get pods -o name -n riab | grep "mobiflow-auditor") -n riab -c mobiflow-auditor
-INFO 2024-01-30 13:16:24 web_log.py:206] 192.168.121.113 [30/Jan/2024:13:16:24 +0000] "GET /status HTTP/1.1" 200 180 "-" "kube-probe/1.23"
-INFO 2024-01-30 13:16:24 web_log.py:206] 192.168.121.113 [30/Jan/2024:13:16:24 +0000] "GET /status HTTP/1.1" 200 180 "-" "kube-probe/1.23"
-...
+INFO 2024-03-03 06:18:14 onos_ric_secsm.py:67] MobiFlow update async coroutine started
+INFO 2024-03-03 06:18:18 web_log.py:206] 192.168.121.113 [03/Mar/2024:06:18:18 +0000] "GET /status HTTP/1.1" 200 180 "-" "kube-probe/1.23"
+INFO 2024-03-03 06:18:18 web_log.py:206] 192.168.121.113 [03/Mar/2024:06:18:18 +0000] "GET /status HTTP/1.1" 200 180 "-" "kube-probe/1.23"
+INFO 2024-03-03 06:18:28 web_log.py:206] 192.168.121.113 [03/Mar/2024:06:18:28 +0000] "GET /status HTTP/1.1" 200 180 "-" "kube-probe/1.23"...
 ``` 
 
 To undeploy the xApp:
@@ -379,11 +396,11 @@ Successful xApp deployment will show the following logs:
 
 ```
 $ kubectl logs $(kubectl get pods -o name -n riab | grep "mobi-expert") -n riab -c mobi-expert-xapp
-INFO 2024-01-30 13:16:17 mobiflow_reader.py:18] [App] MobiFlow RPC server config mobiflow-auditor.riab.svc.cluster.local:50051 interval 500
-INFO 2024-01-30 13:16:17 mobiflow_reader.py:22] [App] Starting MobiFlow reading thread
-INFO 2024-01-30 13:16:17 mobiflow_reader.py:26] [App] Starting Maintenance thread
+INFO 2024-03-03 06:20:21 mobiflow_reader.py:18] [App] MobiFlow RPC server config mobiflow-auditor.riab.svc.cluster.local:50051 interval 500
+INFO 2024-03-03 06:20:21 mobiflow_reader.py:22] [App] Starting MobiFlow reading thread
+INFO 2024-03-03 06:20:21 mobiflow_reader.py:26] [App] Starting Maintenance thread
+INFO 2024-03-03 06:20:21 pbest.py:40] PBest process started!
 PBEST runtime library built  Fri 26 Jan 2024 07:14:29 PM UTC
-INFO 2024-01-30 13:16:17 pbest.py:40] PBest process started!
 ``` 
 
 To undeploy the xApp:
