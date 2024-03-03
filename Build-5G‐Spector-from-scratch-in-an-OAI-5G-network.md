@@ -411,8 +411,6 @@ To undeploy the xApp:
 
 For details, visit https://github.com/5GSEC/MobieXpert
 
-After MobiFlow-Auditor and MobiExpert have been deployed, you may refer to the previous tutorials to deploy and test them with OAI gNB and nrUEs to generate real cellular traffic. You may also perform exploitation testing.
-
 
 ### Step 5 Programming the MobiExpert xApp with P-BEST
 
