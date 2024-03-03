@@ -296,7 +296,7 @@ Replace the `remote_ipv4_addr` value with the address of the `onos-e2t` pod, whi
 kubectl get po -n riab -o wide | grep onos-e2t | awk '{print $6}'
 ```
 
-You also need to replace `local_s_address` with your host IP address (**Important**: this will keep alive the SCTP connections for E2): 
+You also need to replace `local_s_address` with your host IP address (this will keep alive the SCTP connections for E2): 
 
 ```
 local_s_address  = <YOUR_HOST_IP_ADDR>
