@@ -766,6 +766,24 @@ Try to recompile the OAI binaries from scratch:
 cd ~/OAI-5G/cmake_targets
 ./build_oai -c --eNB --UE --build-ric-agent -w SIMU --ninja --noavx512
 ```
+
+### ONOS RIC Deployment Error
+
+When you run `make OPT=ric`, you may encounter an error message below:
+
+```
+Error: unable to build kubernetes objects from release manifest: [resource mapping not found for name: "kpimon" namespace: "" from "": no matches for kind "Entity" in version "topo.onosproject.org/v1beta1"
+```
+
+Thanks to @RogelioPumajulca's solution, you can work around it with:
+
+```
+helm repo add onosproject https://charts.onosproject.org
+helm repo update
+helm install -n kube-system onos-operator onosproject/onos-operator --wait
+```
+
+Link to the orignal issue: https://github.com/5GSEC/5G-Spector/issues/2
  
 
 ## 4G vs. 5G
