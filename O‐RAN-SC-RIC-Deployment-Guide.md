@@ -901,6 +901,20 @@ sudo chmod +r $HOME/.kube/config
 
 If you want to undeploy the pods, use `kubectl delete -f`, or `kubeadm reset` to remove the whole cluster.
 
+## Trouble shooting
+
+If coredns pods are not running
+
+```
+kube-system    coredns-6f7499d78b-r9dnw                 0/1     Running   0          13m
+kube-system    coredns-6f7499d78b-w7f8v                 0/1     Running   0          13m
+```
+
+with error logs like `Kubernetes API connection failure`. Add an iptable rule:
+
+```
+iptables -A INPUT -p tcp -m tcp --dport 6443 -j ACCEPT
+```
 
 
 ## Useful Links
