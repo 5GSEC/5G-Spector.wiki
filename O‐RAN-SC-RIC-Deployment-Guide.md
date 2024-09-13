@@ -1,4 +1,3 @@
-# O-RAN SC RIC Deployment Guide
 
 Tested environment: Ubuntu 20.04 LTS (x86_64), Free storage ~1TB, 12 Intel I7 CPUs, 32G RAM
 
