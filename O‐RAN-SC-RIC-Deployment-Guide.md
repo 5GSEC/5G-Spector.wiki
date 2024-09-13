@@ -1,10 +1,12 @@
 # O-RAN SC RIC Deployment Guide
 
-Env: Ubuntu 20.04 LTS (x86_64), Free storage ~1TB, 12 Intel I7 CPUs, 32G RAM
+Tested environment: Ubuntu 20.04 LTS (x86_64), Free storage ~1TB, 12 Intel I7 CPUs, 32G RAM
+
+O-RAN SC is an open-sourced implementation maintained by the O-RAN Software Community (https://lf-o-ran-sc.atlassian.net/wiki/spaces/ORAN/overview)
 
 ## Prerequisite
 
-- Kubernetes (non-RT RIC requires at least v1.19+)
+- Kubernetes (v1.24+)
 - Helm
 - Docker
 
@@ -242,7 +244,7 @@ dms_cli onboard --config_file_path=/files/config-file.json --shcema_file_path=/f
 
 ### MobiFlow Auditor xApp
 
-An xApp supporting fine-grained and security-aware statistics monitoring over the RAN data plane. It is an essential part of the [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobiFlow-Auditor/tree/osc. Quick start instructions below:
+An xApp supporting fine-grained and security-aware statistics monitoring over the RAN data plane. It is an essential part of [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobiFlow-Auditor/tree/osc. Quick start instructions below:
 
 Download:
 
@@ -283,7 +285,7 @@ $ ./undeploy.sh
 
 ### MobieXpert xApp
 
-A programmable xApp for L3 cellular attack detection using the P-BEST language based on MobiFlow security telemetry. It is an essential part of the [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobiFlow-Auditor/tree/osc. Quick start instructions below:
+A programmable xApp for L3 cellular attack detection using the P-BEST language based on MobiFlow security telemetry. It is an essential part of the [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobieXpert/tree/osc. Quick start instructions below:
 
 Download:
 
@@ -322,7 +324,7 @@ $ ./undeploy.sh
 
 ### Python xApp Development Template
 
-This is an xApp template based on [OSC's xApp Python Framework](https://github.com/o-ran-sc/ric-plt-xapp-frame-py). The template has included basic xApp operations such as subscription and SDL interactions. Adapt this development template to create your (Python) xApp on the OSC RIC: https://github.com/5GSEC/OSC-RIC-xApp-Template. 
+We have developed an xApp template based on [OSC's xApp Python Framework](https://github.com/o-ran-sc/ric-plt-xapp-frame-py). The template has included basic xApp operations such as subscription and SDL interactions. Adapt this development template to create your (Python) xApp on the OSC RIC: https://github.com/5GSEC/OSC-RIC-xApp-Template. 
 
 ### Hello World Python xApp
 
@@ -583,7 +585,7 @@ Success indication of E2 Setup procedure from the gNB log:
 
 ### OAI E2 Agent
 
-**WARNING: currently running OAI baremetal will cause the E2 agent to release the E2 connection immediately. Binding logic is needed to stablize the connection.**
+**WARNING: currently running OAI baremetal will cause the E2 agent to release the E2 connection immediately. Binding logic is needed to stabilize the connection.**
 
 Clone and compile the OAI's official repository from [https://gitlab.eurecom.fr/oai/openairinterface5g/](https://gitlab.eurecom.fr/oai/openairinterface5g/) and compile it. Remember to specify the `--build-e2` arg.
 
