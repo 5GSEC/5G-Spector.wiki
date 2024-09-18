@@ -439,7 +439,7 @@ status: OK
 
 # Deploy 5G-Spector xApps on OSC RIC
 
-As part of the [SE-RAN](https://www.5gsec.com/) project [5G-Spector](https://github.com/5GSEC/5G-Spector) is the first [O-RAN](https://www.o-ran.org/)) compliant layer-3 cellular attack detection service. We have developed 5G-Spector's xApps on OSC RIC. Details of each xApp can be found at each repository page.
+As part of the [SE-RAN](https://www.5gsec.com/) project [5G-Spector](https://github.com/5GSEC/5G-Spector) is the first [O-RAN](https://www.o-ran.org/) compliant layer-3 cellular attack detection service. We have developed 5G-Spector's xApps on OSC RIC. Details of each xApp can be found at each repository page.
 
 
 ## Prerequisite
