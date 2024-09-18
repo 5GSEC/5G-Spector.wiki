@@ -3,17 +3,17 @@ Tested environment: Ubuntu 20.04 LTS (x86_64), Free storage ~1TB, 12 Intel I7 CP
 
 O-RAN SC is an open-sourced implementation maintained by the O-RAN Software Community (https://lf-o-ran-sc.atlassian.net/wiki/spaces/ORAN/overview)
 
-## Prerequisite
+# Prerequisite
 
 - Kubernetes (v1.24+)
 - Helm
 - Docker
 
-## Deploy the OSC Near-RT-RIC
+# Deploy the OSC Near-RT-RIC
 
 Referenced and tweaked from: https://docs.o-ran-sc.org/projects/o-ran-sc-ric-plt-ric-dep/en/latest/installation-guides.html
 
-### Getting and Preparing Deployment Scripts
+## Getting and Preparing Deployment Scripts
 
 Clone the ric-plt/dep git repository that has deployment scripts and support files on the target VM.
 
@@ -21,7 +21,7 @@ Clone the ric-plt/dep git repository that has deployment scripts and support fil
 git clone https://gerrit.o-ran-sc.org/r/ric-plt/ric-dep
 ```
 
-### Deploying the Infrastructure and Platform Groups
+## Deploying the Infrastructure and Platform Groups
 
 Use the scripts below to install kubernetes, kubernetes-CNI, helm and docker on a fresh Ubuntu 20.04 installation. Note that since May 2022 there’s no need for anything form the repo it/dep anymore.
 
@@ -37,7 +37,7 @@ sudo ./install_common_templates_to_helm.sh
 After the recipes are edited and helm started, the Near Realtime RIC platform is ready to be deployed, but first update the deployment recipe as per instructions in the next section.
 
 
-### Modify the deployment recipe
+## Modify the deployment recipe
 
 Choose a specific release, for example `example_recipe_latest_stable.yaml` for the latest stable release, `example_recipe_oran_i_release.yaml` for the I release.
 
@@ -86,7 +86,7 @@ e2mgr:
 
 For more advanced recipe configuration options, please refer to the recipe configuration guideline.
 
-### Installing the RIC
+## Installing the RIC
 
 After updating the recipe you can deploy the RIC with the command below. Note that generally use the latest recipe marked stable or one from a specific release.
 
@@ -95,7 +95,7 @@ cd ric-dep/bin
 sudo ./install -f ../RECIPE_EXAMPLE/example_recipe_latest_stable.yaml
 ```
 
-### Checking the Deployment Status
+## Checking the Deployment Status
 
 Now check the deployment status after a short wait. Results similar to the output shown below indicate a complete and successful deployment. Check the STATUS column from both kubectl outputs to ensure that all are either “Completed” or “Running”, and that none are “Error” or “ImagePullBackOff”.
 
@@ -134,7 +134,7 @@ deployment-tiller-ricxapp-d4f98ff65-9q6nb   1/1     Running     0          163m
 tiller-secret-generator-plpbf               0/1     Completed   0          163m
 ```
 
-### Checking Container Health
+## Checking Container Health
 
 
 Check the health of the application manager platform component by querying it via the ingress controller using the following command.
@@ -168,9 +168,9 @@ The output should look as follows.
 * Connection #0 to host 10.0.2.100 left intact
 ```
 
-## RIC Applications
+# RIC Applications
 
-### General Instructions
+## General Instructions
 
 **xApp Onboarding using CLI tool called dms_cli**
 
@@ -244,7 +244,7 @@ dms_cli onboard --config_file_path=/files/config-file.json --shcema_file_path=/f
 Below are the guides to install xApps provided by the O-RAN SC project.
 
 
-### Hello World Python xApp
+## Hello World Python xApp
 
 An example nRT-RIC xApp from OSC's official [repository](https://github.com/o-ran-sc/ric-app-hw-python). Installation is adapted from https://gerrit.o-ran-sc.org/r/gitweb?p=ric-app/hw-python.git;a=blob;f=docs/onboard-and-deploy.rst;h=0308a48e31f108ac7e77701a39ce47d68555f34b;hb=HEAD
 
@@ -363,7 +363,7 @@ status: OK
 ```
 
 
-### KPI Mon xApp
+## KPI Mon xApp
 
 OSC's official KPM monitor xApp in Golang.
 
@@ -406,12 +406,12 @@ status: OK
 ```
 
 
-## Deploy 5G-Spector xApps on OSC RIC
+# Deploy 5G-Spector xApps on OSC RIC
 
 As part of the [SE-RAN](https://www.5gsec.com/) project [5G-Spector](https://github.com/5GSEC/5G-Spector) is the first [O-RAN](https://www.o-ran.org/)) compliant layer-3 cellular attack detection service. We have developed 5G-Spector's xApps on OSC RIC. Details of each xApp can be found at each repository page.
 
 
-### Prerequisite
+## Prerequisite
 
 Before building and deploying the xApps, make sure you have followed the previous general guidelines to deploy the OSC nRT-RIC and installed the necessary tools such as `dms_cli`.
 
@@ -426,7 +426,7 @@ You can verify the registry with `docker ps`.
 Below are the quick start guides to build and deploy each xApp on OSC RIC.
 
 
-### MobiFlow Auditor xApp
+## MobiFlow Auditor xApp
 
 An xApp supporting fine-grained and security-aware statistics monitoring over the RAN data plane. It is an essential part of [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobiFlow-Auditor/tree/osc. Quick start instructions below:
 
@@ -467,7 +467,7 @@ Undeploy
 $ ./undeploy.sh
 ```
 
-### MobieXpert xApp
+## MobieXpert xApp
 
 A programmable xApp for L3 cellular attack detection using the P-BEST language based on MobiFlow security telemetry. It is an essential part of the [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobieXpert/tree/osc. Quick start instructions below:
 
@@ -506,18 +506,18 @@ Undeploy
 $ ./undeploy.sh
 ```
 
-### Deep Learning xApp
+## Deep Learning xApp
 
 O-RAN compliant deep learning xApp / rApp for attack detection in 5G networks: https://github.com/5GSEC/5G-DeepWatch/tree/osc
 
 
 
-### Python xApp Development Template
+## Python xApp Development Template
 
 We have developed an xApp template based on [OSC's xApp Python Framework](https://github.com/o-ran-sc/ric-plt-xapp-frame-py). The template has included basic xApp operations such as subscription and SDL interactions. Adapt this development template to create your (Python) xApp on the OSC RIC: https://github.com/5GSEC/OSC-RIC-xApp-Template. 
 
 
-### Local Debugging Guide
+## Local Debugging Guide
 
 By default, the `dms_cli` tool will set the `imagePullPolicy` field as `IfNotPresent` when generating each xApp's helm chart. This makes it difficult to conduct minor debugging since K8S will always recognize the old image from the cache and thus ignore the newly built image. 
 
@@ -538,7 +538,7 @@ dms_cli install XAPP_CHART_NAME VERSION NAMESPACE OVERRIDE_VALUES_YAML_FILE
 The new deployment will always find and download the new docker image of the xApp.
 
 
-## Undeploying the Infrastructure and Platform Groups
+# Undeploying the Infrastructure and Platform Groups
 
 ```
 $ cd ric-dep/bin
@@ -568,11 +568,11 @@ namespace "ricplt" deleted
 ```
 
 
-## Connect OAI gNB to OSC RIC
+# Connect OAI gNB to OSC RIC
 
 You may use OAI with either the ONOS E2 agent or the OAI E2 agent to connect with the OSC nRT-RIC. 
 
-### ONOS E2 Agent
+## ONOS E2 Agent
 
 This is an E2 agent originally implemented in the [ONOS's openairinterface](https://github.com/onosproject/openairinterface5g) mirror. However, the maintenance of the project has stopped. We have extended this E2 agent implementation so that it supports OSC RIC and the [5G-Spector](https://github.com/5GSEC/5G-Spector) components.
 
@@ -633,7 +633,7 @@ Success indication of E2 Setup procedure from the gNB log:
 ```
 
 
-### OAI E2 Agent
+## OAI E2 Agent
 
 **WARNING: currently running OAI baremetal will cause the E2 agent to release the E2 connection immediately. Binding logic is needed to stabilize the connection.**
 
@@ -682,7 +682,7 @@ Rerun the gNB and you'll see E2 Setup Request and response from the log:
 [E2-AGENT]: Transaction ID E2 SETUP-REQUEST 0 E2 SETUP-RESPONSE 0
 ```
 
-### Verification on the nRT-RIC
+## Verification on the nRT-RIC
 
 Indication from the E2T pod (replace the actual pod name with yours):
 
@@ -721,7 +721,7 @@ $ curl -X GET http://10.96.118.190:3800/v1/nodeb/states 2>/dev/null|jq
 ]
 ```
 
-## Shared Data Layer (SDL)
+# Shared Data Layer (SDL)
 
 Shared Data Layer (SDL) provides a lightweight, high-speed interface (API) for accessing shared data storage. SDL can be used for storing and sharing any data. Data can be shared at VNF level. One typical use case for SDL is sharing the state data of stateful application processes. Thus enabling stateful application processes to become stateless, conforming with, e.g., the requirements of the fifth generation mobile networks. Refer to: https://wiki.o-ran-sc.org/pages/viewpage.action?pageId=20874400
 
@@ -761,7 +761,7 @@ Use "sdlcli [command] --help" for more information about a command.
 
 
 
-## Non-RT-RIC
+# Deploy the OSC Non-RT-RIC
 
 Adapted from [https://docs.o-ran-sc.org/projects/o-ran-sc-nonrtric/en/latest/installation-guide.html](https://docs.o-ran-sc.org/projects/o-ran-sc-nonrtric/en/latest/installation-guide.html)
 
@@ -887,12 +887,12 @@ To uninstall, run:
 sudo bin/undeploy-nonrtric
 ```
 
-## OSC AI / ML Framework 
+# Deploy the OSC AI / ML Framework 
 
 Adapted from [https://docs.o-ran-sc.org/projects/o-ran-sc-aiml-fw-aimlfw-dep/en/latest/installation-guide.html](https://docs.o-ran-sc.org/projects/o-ran-sc-aiml-fw-aimlfw-dep/en/latest/installation-guide.html)
 
 
-## Install Legacy K8S
+# Install Legacy K8S
 
 Note: After March 2024, it's impossible to install the legacy Kubernetes packages (< v1.25) through central repositories with `apt`. ~~However, as of April 2024, the OSC RIC infrastructure depends on legacy Kubernetes (near-RT RIC uses v1.16 while non-RT RIC requires > v1.19), and thus the newer versions are not applicable.~~ In the latest O-RAN SC J Release, it has supported K8S v1.28 so this guide is **NOT necessary** any more. Simply use the provided script `./bin/install_k8s_and_helm.sh` in the `ric-dep` nRT-RIC repo is sufficient.
  
@@ -953,7 +953,9 @@ sudo chmod +r $HOME/.kube/config
 
 If you want to undeploy the pods, use `kubectl delete -f`, or `kubeadm reset` to remove the whole cluster.
 
-## Trouble shooting
+# TroubleShooting
+
+## CoreDNS Pods not Ready
 
 If coredns pods are not running
 
@@ -969,7 +971,7 @@ iptables -A INPUT -p tcp -m tcp --dport 6443 -j ACCEPT
 ```
 
 
-## Useful Links
+# Useful Links
 
 About O-RAN SC: [https://wiki.o-ran-sc.org/display/ORAN](https://wiki.o-ran-sc.org/display/ORAN)
 
