@@ -413,7 +413,7 @@ As part of the [SE-RAN](https://www.5gsec.com/) project [5G-Spector](https://git
 
 ### Prerequisite
 
-Before build and deploy the xApps, make sure you have followed the previous general guidelines to deploy the OSC nRT-RIC and installed the necessary tools such as `dms_cli`.
+Before building and deploying the xApps, make sure you have followed the previous general guidelines to deploy the OSC nRT-RIC and installed the necessary tools such as `dms_cli`.
 
 All the xApp repos provide a build script to locally compile the xApp as a docker image and store them in a local docker registry by default. Before you build any of the xApp, create the local registry with:
 
