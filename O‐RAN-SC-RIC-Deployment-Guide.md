@@ -9,7 +9,7 @@ O-RAN SC is an open-sourced implementation maintained by the O-RAN Software Comm
 - Helm
 - Docker
 
-## Near-RT-RIC
+## Deploy the OSC Near-RT-RIC
 
 Referenced and tweaked from: https://docs.o-ran-sc.org/projects/o-ran-sc-ric-plt-ric-dep/en/latest/installation-guides.html
 
@@ -241,89 +241,8 @@ OR
 dms_cli onboard --config_file_path=/files/config-file.json --shcema_file_path=/files/schema.json
 ```
 
-### MobiFlow Auditor xApp
+Below are the guides to install xApps provided by the O-RAN SC project.
 
-An xApp supporting fine-grained and security-aware statistics monitoring over the RAN data plane. It is an essential part of [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobiFlow-Auditor/tree/osc. Quick start instructions below:
-
-Download:
-
-```
-$ git clone https://github.com/5GSEC/MobiFlow-Auditor.git
-$ cd MobiFlow-Auditor
-$ git checkout osc
-```
-
-
-Onboard:
-
-```
-$ cd init
-$ sudo -E dms_cli onboard --config_file_path=config-file.json --shcema_file_path=schema.json
-```
-
-Build:
-
-```
-$ cd ../
-$ ./build.sh
-```
-
-**Currently, you need to start the gNB and let it complete the E2 setup procedure first, then run the xApp that subscribes to the gNB.**
-
-Deploy
-
-```
-$ ./deploy.sh
-```
-
-Undeploy
-
-```
-$ ./undeploy.sh
-```
-
-### MobieXpert xApp
-
-A programmable xApp for L3 cellular attack detection using the P-BEST language based on MobiFlow security telemetry. It is an essential part of the [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobieXpert/tree/osc. Quick start instructions below:
-
-Download:
-
-```
-$ git clone https://github.com/5GSEC/MobieXpert.git
-$ cd MobieXpert
-$ git checkout osc
-```
-
-
-Onboard:
-
-```
-$ cd init
-$ sudo -E dms_cli onboard --config_file_path=config-file.json --shcema_file_path=schema.json
-```
-
-Build:
-
-```
-$ cd ../
-$ ./build.sh
-```
-
-Deploy
-
-```
-$ ./deploy.sh
-```
-
-Undeploy
-
-```
-$ ./undeploy.sh
-```
-
-### Python xApp Development Template
-
-We have developed an xApp template based on [OSC's xApp Python Framework](https://github.com/o-ran-sc/ric-plt-xapp-frame-py). The template has included basic xApp operations such as subscription and SDL interactions. Adapt this development template to create your (Python) xApp on the OSC RIC: https://github.com/5GSEC/OSC-RIC-xApp-Template. 
 
 ### Hello World Python xApp
 
@@ -487,7 +406,139 @@ status: OK
 ```
 
 
-### Undeploying the Infrastructure and Platform Groups
+## Deploy 5G-Spector xApps on OSC RIC
+
+As part of the [SE-RAN](https://www.5gsec.com/) project [5G-Spector](https://github.com/5GSEC/5G-Spector) is the first [O-RAN](https://www.o-ran.org/)) compliant layer-3 cellular attack detection service. We have developed 5G-Spector's xApps on OSC RIC. Details of each xApp can be found at each repository page.
+
+
+### Prerequisite
+
+Before build and deploy the xApps, make sure you have followed the previous general guidelines to deploy the OSC nRT-RIC and installed the necessary tools such as `dms_cli`.
+
+All the xApp repos provide a build script to locally compile the xApp as a docker image and store them in a local docker registry by default. Before you build any of the xApp, create the local registry with:
+
+```
+docker run -d -p 5000:5000 --restart=always --name registry registry:2
+```
+
+You can verify the registry with `docker ps`. 
+
+Below are the quick start guides to build and deploy each xApp on OSC RIC.
+
+
+### MobiFlow Auditor xApp
+
+An xApp supporting fine-grained and security-aware statistics monitoring over the RAN data plane. It is an essential part of [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobiFlow-Auditor/tree/osc. Quick start instructions below:
+
+Download:
+
+```
+$ git clone https://github.com/5GSEC/MobiFlow-Auditor.git
+$ cd MobiFlow-Auditor
+$ git checkout osc
+```
+
+
+Onboard:
+
+```
+$ cd init
+$ sudo -E dms_cli onboard --config_file_path=config-file.json --shcema_file_path=schema.json
+```
+
+Build:
+
+```
+$ cd ../
+$ ./build.sh
+```
+
+**Currently, you need to start the gNB and let it complete the E2 setup procedure first, then run the xApp that subscribes to the gNB.**
+
+Deploy
+
+```
+$ ./deploy.sh
+```
+
+Undeploy
+
+```
+$ ./undeploy.sh
+```
+
+### MobieXpert xApp
+
+A programmable xApp for L3 cellular attack detection using the P-BEST language based on MobiFlow security telemetry. It is an essential part of the [5G-Spector](https://github.com/5GSEC/5G-Spector). Project repo: https://github.com/5GSEC/MobieXpert/tree/osc. Quick start instructions below:
+
+Download:
+
+```
+$ git clone https://github.com/5GSEC/MobieXpert.git
+$ cd MobieXpert
+$ git checkout osc
+```
+
+
+Onboard:
+
+```
+$ cd init
+$ sudo -E dms_cli onboard --config_file_path=config-file.json --shcema_file_path=schema.json
+```
+
+Build:
+
+```
+$ cd ../
+$ ./build.sh
+```
+
+Deploy
+
+```
+$ ./deploy.sh
+```
+
+Undeploy
+
+```
+$ ./undeploy.sh
+```
+
+### Deep Learning xApp
+
+O-RAN compliant deep learning xApp / rApp for attack detection in 5G networks: https://github.com/5GSEC/5G-DeepWatch/tree/osc
+
+
+
+### Python xApp Development Template
+
+We have developed an xApp template based on [OSC's xApp Python Framework](https://github.com/o-ran-sc/ric-plt-xapp-frame-py). The template has included basic xApp operations such as subscription and SDL interactions. Adapt this development template to create your (Python) xApp on the OSC RIC: https://github.com/5GSEC/OSC-RIC-xApp-Template. 
+
+
+### Local Debugging Guide
+
+By default, the `dms_cli` tool will set the `imagePullPolicy` field as `IfNotPresent` when generating each xApp's helm chart. This makes it difficult to conduct minor debugging since K8S will always recognize the old image from the cache and thus ignore the newly built image. 
+
+One simple workaround is to change the version code everytime you've made new changes to the xApp code which is tedious.
+
+Another way is to modify and override the `values.yaml` file in the xApp's helm chart. To achieve this, first download the file through:
+
+```
+dms_cli download_values_yaml XAPP_CHART_NAME VERSION --output_path=OUTPUT_PATH
+```
+
+Then set the `image_pull_policy` field to `Always`, and onboard the xApp again with
+
+```
+dms_cli install XAPP_CHART_NAME VERSION NAMESPACE OVERRIDE_VALUES_YAML_FILE
+```
+
+The new deployment will always find and download the new docker image of the xApp.
+
+
+## Undeploying the Infrastructure and Platform Groups
 
 ```
 $ cd ric-dep/bin
