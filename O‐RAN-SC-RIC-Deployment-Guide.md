@@ -101,37 +101,39 @@ Now check the deployment status after a short wait. Results similar to the outpu
 
 ```
 # sudo helm list -A
-NAME                  REVISION        UPDATED                         STATUS          CHART                   APP VERSION     NAMESPACE
-r3-a1mediator         1               Thu Jan 23 14:29:12 2020        DEPLOYED        a1mediator-3.0.0        1.0             ricplt
-r3-appmgr             1               Thu Jan 23 14:28:14 2020        DEPLOYED        appmgr-3.0.0            1.0             ricplt
-r3-dbaas1             1               Thu Jan 23 14:28:40 2020        DEPLOYED        dbaas1-3.0.0            1.0             ricplt
-r3-e2mgr              1               Thu Jan 23 14:28:52 2020        DEPLOYED        e2mgr-3.0.0             1.0             ricplt
-r3-e2term             1               Thu Jan 23 14:29:04 2020        DEPLOYED        e2term-3.0.0            1.0             ricplt
-r3-infrastructure     1               Thu Jan 23 14:28:02 2020        DEPLOYED        infrastructure-3.0.0    1.0             ricplt
-r3-jaegeradapter      1               Thu Jan 23 14:29:47 2020        DEPLOYED        jaegeradapter-3.0.0     1.0             ricplt
-r3-rsm                1               Thu Jan 23 14:29:39 2020        DEPLOYED        rsm-3.0.0               1.0             ricplt
-r3-rtmgr              1               Thu Jan 23 14:28:27 2020        DEPLOYED        rtmgr-3.0.0             1.0             ricplt
-r3-submgr             1               Thu Jan 23 14:29:23 2020        DEPLOYED        submgr-3.0.0            1.0             ricplt
-r3-vespamgr           1               Thu Jan 23 14:29:31 2020        DEPLOYED        vespamgr-3.0.0          1.0             ricplt
+NAME             	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART               	APP VERSION
+r4-a1mediator    	ricplt   	1       	2024-09-17 10:57:29.724755794 -0400 EDT	deployed	a1mediator-3.0.0    	1.0
+r4-alarmmanager  	ricplt   	1       	2024-09-17 10:58:34.879611526 -0400 EDT	deployed	alarmmanager-5.0.0  	1.0
+r4-appmgr        	ricplt   	1       	2024-09-17 10:56:30.061473086 -0400 EDT	deployed	appmgr-3.0.0        	1.0
+r4-dbaas         	ricplt   	1       	2024-09-17 10:56:18.205431859 -0400 EDT	deployed	dbaas-2.0.0         	1.0
+r4-e2mgr         	ricplt   	1       	2024-09-17 10:57:00.970320121 -0400 EDT	deployed	e2mgr-3.0.0         	1.0
+r4-e2term        	ricplt   	1       	2024-09-17 10:57:16.302778409 -0400 EDT	deployed	e2term-3.0.0        	1.0
+r4-infrastructure	ricplt   	1       	2024-09-17 10:56:01.308842488 -0400 EDT	deployed	infrastructure-3.0.0	1.0
+r4-o1mediator    	ricplt   	1       	2024-09-17 10:58:19.508615348 -0400 EDT	deployed	o1mediator-3.0.0    	1.0
+r4-rtmgr         	ricplt   	1       	2024-09-17 10:56:45.025201587 -0400 EDT	deployed	rtmgr-3.0.0         	1.0
+r4-submgr        	ricplt   	1       	2024-09-17 10:57:46.590976157 -0400 EDT	deployed	submgr-3.0.0        	1.0
+r4-vespamgr      	ricplt   	1       	2024-09-17 10:58:05.255353618 -0400 EDT	deployed	vespamgr-3.0.0      	1.0
 
 # sudo kubectl get pods -n ricplt
-NAME                                               READY   STATUS             RESTARTS   AGE
-deployment-ricplt-a1mediator-69f6d68fb4-7trcl      1/1     Running            0          159m
-deployment-ricplt-appmgr-845d85c989-qxd98          2/2     Running            0          160m
-deployment-ricplt-dbaas-7c44fb4697-flplq           1/1     Running            0          159m
-deployment-ricplt-e2mgr-569fb7588b-wrxrd           1/1     Running            0          159m
-deployment-ricplt-e2term-alpha-db949d978-rnd2r     1/1     Running            0          159m
-deployment-ricplt-jaegeradapter-585b4f8d69-tmx7c   1/1     Running            0          158m
-deployment-ricplt-rsm-755f7c5c85-j7fgf             1/1     Running            0          158m
-deployment-ricplt-rtmgr-c7cdb5b58-2tk4z            1/1     Running            0          160m
-deployment-ricplt-submgr-5b4864dcd7-zwknw          1/1     Running            0          159m
-deployment-ricplt-vespamgr-864f95c9c9-5wth4        1/1     Running            0          158m
-r3-infrastructure-kong-68f5fd46dd-lpwvd            2/2     Running            3          160m
+NAME                                                         READY   STATUS    RESTARTS      AGE
+deployment-ricplt-a1mediator-64fd4bf64-dgbqz                 1/1     Running   0             27h
+deployment-ricplt-alarmmanager-7d47d8f4d4-f6mlq              1/1     Running   0             27h
+deployment-ricplt-appmgr-79848f94c-fx64w                     1/1     Running   0             27h
+deployment-ricplt-e2mgr-856f655b4-2dzlz                      1/1     Running   0             27h
+deployment-ricplt-e2term-alpha-d5fd5d9c6-mp28d               1/1     Running   0             27h
+deployment-ricplt-o1mediator-76c4646878-hxx2m                1/1     Running   0             27h
+deployment-ricplt-rtmgr-6556c5bc7b-2nlqx                     1/1     Running   2 (27h ago)   27h
+deployment-ricplt-submgr-66485ccc6c-vps54                    1/1     Running   0             27h
+deployment-ricplt-vespamgr-786666549b-dp6w7                  1/1     Running   0             27h
+r4-infrastructure-kong-5986fc7965-khxt5                      2/2     Running   0             27h
+r4-infrastructure-prometheus-alertmanager-64f9876d6d-mwk22   2/2     Running   0             27h
+r4-infrastructure-prometheus-server-bcc8cc897-nhcvq          1/1     Running   0             27h
+statefulset-ricplt-dbaas-server-0                            1/1     Running   0             27h
 
 # sudo kubectl get pods -n ricinfra
-NAME                                        READY   STATUS      RESTARTS   AGE
-deployment-tiller-ricxapp-d4f98ff65-9q6nb   1/1     Running     0          163m
-tiller-secret-generator-plpbf               0/1     Completed   0          163m
+NAME                                         READY   STATUS      RESTARTS   AGE
+deployment-tiller-ricxapp-676dfd8664-zvrwk   1/1     Running     0          27h
+tiller-secret-generator-9xkv9                0/1     Completed   0          27h
 ```
 
 ## Checking Container Health
