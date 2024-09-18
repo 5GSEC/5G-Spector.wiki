@@ -168,6 +168,35 @@ The output should look as follows.
 * Connection #0 to host 10.0.2.100 left intact
 ```
 
+## Undeploying the Infrastructure and Platform Groups
+
+```
+$ cd ric-dep/bin
+$ sudo ./uninstall
+```
+
+To resolve error `./uninstall: line 22: /tmp/recipe.yaml: Permission denied`, simply remove the file `rm /tmp/recipe.yaml` and try again.
+
+Results similar to below indicate a complete and successful cleanup.
+
+```
+release "r3-appmgr" deleted
+release "r3-rtmgr" deleted
+release "r3-dbaas1" deleted
+release "r3-e2mgr" deleted
+release "r3-e2term" deleted
+release "r3-a1mediator" deleted
+release "r3-submgr" deleted
+release "r3-vespamgr" deleted
+release "r3-rsm" deleted
+release "r3-jaegeradapter" deleted
+release "r3-infrastructure" deleted
+configmap "ricplt-recipe" deleted
+namespace "ricxapp" deleted
+namespace "ricinfra" deleted
+namespace "ricplt" deleted
+```
+
 # RIC Applications
 
 ## General Instructions
@@ -537,35 +566,6 @@ dms_cli install XAPP_CHART_NAME VERSION NAMESPACE OVERRIDE_VALUES_YAML_FILE
 
 The new deployment will always find and download the new docker image of the xApp.
 
-
-# Undeploying the Infrastructure and Platform Groups
-
-```
-$ cd ric-dep/bin
-$ sudo ./uninstall
-```
-
-To resolve error `./uninstall: line 22: /tmp/recipe.yaml: Permission denied`, simply remove the file `rm /tmp/recipe.yaml` and try again.
-
-Results similar to below indicate a complete and successful cleanup.
-
-```
-release "r3-appmgr" deleted
-release "r3-rtmgr" deleted
-release "r3-dbaas1" deleted
-release "r3-e2mgr" deleted
-release "r3-e2term" deleted
-release "r3-a1mediator" deleted
-release "r3-submgr" deleted
-release "r3-vespamgr" deleted
-release "r3-rsm" deleted
-release "r3-jaegeradapter" deleted
-release "r3-infrastructure" deleted
-configmap "ricplt-recipe" deleted
-namespace "ricxapp" deleted
-namespace "ricinfra" deleted
-namespace "ricplt" deleted
-```
 
 
 # Connect OAI gNB to OSC RIC
