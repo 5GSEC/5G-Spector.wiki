@@ -593,6 +593,12 @@ INFO 2024-03-03 06:32:38 mobiflow_reader.py:97] [MobiFlow] Writing Maintenance e
 ```
 </details>
 
+#### MobieXpert xApp crashing issue
+
+Due to an RPC bug possibly in the ONOS python SDK, the MobieXpert xApp may crash after certain time (`connection refused` indicator from the container log) when it fails to connect to the Mobiflow Auditor xApp through RPC.
+
+As the [ONOS python SDK](https://github.com/onosproject/onos-ric-sdk-py) has stopped its maintainece cycle, this bug is thus hard to fix at the momment. The temporary solution is to restart the setup, i.e., the Mobiflow Auditor and MobieXpert xApps over again when the crash occurs.
+
 
 ## IV. Deploy a 5G network w/ SDRs (USRP B210s)
 
