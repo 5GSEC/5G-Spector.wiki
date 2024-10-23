@@ -723,6 +723,19 @@ $ curl -X GET http://10.96.118.190:3800/v1/nodeb/states 2>/dev/null|jq
 ]
 ```
 
+## Run OAI UE
+
+If you have compiled the OAI binaries with the `--nrUE` argument, a UE executable will be generated. In the `OAI-5G-Docker` repository, we have provided 10 [default UE profiles](https://github.com/5GSEC/OAI-5G-Docker/tree/master/nr-rfsim/nr-ues). To run an OAI UE in RF simulation mode to connect with the gNB, run:
+
+
+```
+./run.sh nrue0 rfsim
+```
+
+You may replace `nrue0` with value ranging from 0 to 9. You may run the nrUE with a USRP B210 (simply remove the `rfsim` argument).
+
+
+
 # Shared Data Layer (SDL)
 
 Shared Data Layer (SDL) provides a lightweight, high-speed interface (API) for accessing shared data storage. SDL can be used for storing and sharing any data. Data can be shared at VNF level. One typical use case for SDL is sharing the state data of stateful application processes. Thus enabling stateful application processes to become stateless, conforming with, e.g., the requirements of the fifth generation mobile networks. Refer to: https://wiki.o-ran-sc.org/pages/viewpage.action?pageId=20874400
