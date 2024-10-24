@@ -537,10 +537,19 @@ Undeploy
 $ ./undeploy.sh
 ```
 
-## Deep Learning xApp
+## MobiWatch xApp
 
-O-RAN compliant deep learning xApp / rApp for attack detection in 5G networks: https://github.com/5GSEC/5G-DeepWatch/tree/osc
+MobiWatch is an O-RAN compliant xApp that employs unsupervised unsupervised deep learning to detect layer-3 (RRC and NAS) cellular anomalies and attacks in 5G networks. Project repo: https://github.com/5GSEC/MobiWatch/tree/osc
 
+Download:
+
+```
+$ git clone https://github.com/5GSEC/MobiWatch.git
+$ cd MobiWatch
+$ git checkout osc
+```
+
+Build / Deploy / Undeploy scripts are provided as well. See the above instructions.
 
 
 ## Python xApp Development Template
