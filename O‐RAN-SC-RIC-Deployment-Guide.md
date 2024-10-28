@@ -587,6 +587,8 @@ You may use OAI with either the ONOS E2 agent or the OAI E2 agent to connect wit
 
 This is an E2 agent originally implemented in the [ONOS's openairinterface](https://github.com/onosproject/openairinterface5g) mirror. However, the maintenance of the project has stopped. We have extended this E2 agent implementation so that it supports OSC RIC and the [5G-Spector](https://github.com/5GSEC/5G-Spector) components.
 
+The following is adapted from this [guide](https://github.com/5GSEC/5G-Spector/wiki/Deploy-(O%E2%80%90RAN-Compliant)-5G-Network-based-on-OAI) we've created to compile and deploy an OAI-based 5G network.
+
 Clone the `OAI-5G` repository from [https://github.com/5GSEC/OAI-5G](https://github.com/5GSEC/OAI-5G). Our latest update on the RIC agent has been integrated into OAI [v2.1.0](https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/CHANGELOG.md?ref_type=heads). Checkout the correct branch:
 
 ```
@@ -629,7 +631,7 @@ Also, update the `local_s_address` field to the public host IP running the gNB.
 local_s_address  = "192.168.121.191";
 ```
 
-Next, follow this [tutorial](https://github.com/5GSEC/5G-Spector/wiki/Build-5G%E2%80%90Spector-from-scratch-in-an-OAI-5G-network#24-deploy-the-gnb) to run OAI gNB in RFSIM mode.
+Next, follow this [tutorial](https://github.com/5GSEC/5G-Spector/wiki/Deploy-(O%E2%80%90RAN-Compliant)-5G-Network-based-on-OAI) to run OAI gNB in RFSIM mode.
 
 Success indication of E2 Setup procedure from the gNB log:
 
