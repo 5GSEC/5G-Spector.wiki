@@ -579,11 +579,11 @@ The new deployment will always find and download the new docker image of the xAp
 
 
 
-# Deploy and Connect OAI gNB to OSC RIC
+# Deploy and Connect a 5G Network to OSC RIC
 
 You may use OAI with either the ONOS E2 agent or the OAI E2 agent to connect with the OSC nRT-RIC. 
 
-## ONOS E2 Agent
+## via ONOS E2 Agent
 
 This is an E2 agent originally implemented in the [ONOS's openairinterface](https://github.com/onosproject/openairinterface5g) mirror. However, the maintenance of the project has stopped. We have extended this E2 agent implementation so that it supports OSC RIC and the [5G-Spector](https://github.com/5GSEC/5G-Spector) components.
 
@@ -646,7 +646,7 @@ Success indication of E2 Setup procedure from the gNB log:
 ```
 
 
-## OAI E2 Agent
+## via OAI E2 Agent
 
 **WARNING: currently running OAI baremetal will cause the E2 agent to release the E2 connection immediately. Binding logic is needed to stabilize the connection.**
 
