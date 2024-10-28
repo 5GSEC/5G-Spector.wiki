@@ -579,7 +579,7 @@ The new deployment will always find and download the new docker image of the xAp
 
 
 
-# Connect OAI gNB to OSC RIC
+# Deploy and Connect OAI gNB to OSC RIC
 
 You may use OAI with either the ONOS E2 agent or the OAI E2 agent to connect with the OSC nRT-RIC. 
 
