@@ -212,13 +212,13 @@ OAI also provides the option to run the gNB as separated CU and DU nodes with 7.
 To run the OAI CU node:
 
 ```
-./run.sh gnb-cu rfsim
+sudo ./run.sh gnb-cu rfsim
 ```
 
 To run the OAI DU node:
 
 ```
-./run.sh gnb-du rfsim
+sudo ./run.sh gnb-du rfsim
 ```
 
 
