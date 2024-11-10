@@ -1,15 +1,15 @@
 This guide provides instructions to quickly deploy an experimental 5G network based on the [OpenAirInterface (OAI) project](https://gitlab.eurecom.fr/oai/openairinterface5g/), optionally with an O-RAN compliant E2 agent that we have developed to work with a near real-time RIC (nRT-RIC) of an O-RAN control plane. 
 
-## I. Basic Concepts
+# I. Basic Concepts
 
 We will use the following repositories, and they will be cross-referenced in later description.
 
-### OpenAirInterface
+## OpenAirInterface
 
 [OpenAirInterface (OAI)](https://gitlab.eurecom.fr/oai/openairinterface5g/) an open-source project that builds wireless cellular network technologies for 4G LTE and 5G New Radio (NR), including core network, base stations, and user equipments. It provides both simulation and compatibility with commodity software-defined radios (SDRs) such as USRPs.
 
 
-### OAI-5G
+## OAI-5G
 
 OAI-5G (https://github.com/5GSEC/OAI-5G) is mirrored from the [OpenAirInterface (OAI) project](https://gitlab.eurecom.fr/oai/openairinterface5g/), with our extensions which implemented an O-RAN compliant E2 agent that supports communication and security telemetry collection from the gNB. It has multiple branches explained below:
 
@@ -25,7 +25,7 @@ OAI-5G (https://github.com/5GSEC/OAI-5G) is mirrored from the [OpenAirInterface 
 With OAI-5G, you can deploy eNB / gNB / UE / nrUE. Please pick the corresponding branch based on your needs. We recommend using the latest support, i.e., `v2.1.0` related branches
 
 
-### OAI-5G-Docker
+## OAI-5G-Docker
 OAI-5G-Docker (https://github.com/5GSEC/OAI-5G-Docker). This repo contains the necessary configuration files to quickly deploy a 5G network, e.g., locally via RFSIM or USRP, or on Colosseum.
 
 All running instructions are integrated into a single bash script **run.sh** (https://github.com/5GSEC/OAI-5G-Docker/blob/master/run.sh). There are four different folders with the corresponding pre-defined configurations at the root of OAI-5G-Docker (to save your time):
@@ -47,14 +47,14 @@ _oai_config_root=/root/OAI-5G-Docker
 By default, the above directories will work on Colosseum. But if you use this script on another machine, please make sure they are correct. Note that some changes may be adapted according to your actual requirement and hardware (e.g., different USRPs).
 
 
-### 5G-Spector Framework
+## 5G-Spector Framework
 
 5G-Spector is the first Open Radio Access Network (O-RAN) compliant layer-3 cellular attack detection service. It is based on the revolutionary O-RAN architecture that brings unprecedented programmability that enables stakeholders (e.g., network operators) and researchers to build innovative software-defined services on cellular networks. 5G-Spector is featured in project SE-RAN and an academic publication in the Network and Distributed System Security Symposium 2024 (NDSS 2024). The full paper is available [here](https://www.ndss-symposium.org/ndss-paper/5g-spector-an-o-ran-compliant-layer-3-cellular-attack-detection-service/).
 
 
 
 
-## II. Deploy a 5G network w/ RF simulation from scratch
+# II. Deploy a 5G network w/ RF simulation from scratch
 
 To deploy a 5G network w/ RF simulation, you need to first prepare a Linux machine or VM (Ubuntu recommended). Note that OAI may have some restrictions and may not work on the latest Ubuntu versions (double-check the OAI requirements before you go).
 
@@ -67,9 +67,9 @@ Recommended environment:
 | Storage 		| 100 GB		|
 
 
-### Step 1 Install dependencies
+## Step 1 Install dependencies
 
-#### Install docker
+### Install docker
 
 Refer to: https://docs.docker.com/engine/install/ubuntu/
 
@@ -82,7 +82,7 @@ sudo gpasswd -a $USER docker
 
 Log back in to let this take effect.
 
-#### Install docker compose standalone:
+### Install docker compose standalone:
 
 Refer to: https://docs.docker.com/compose/install/standalone/
 
@@ -93,10 +93,10 @@ sudo chmod +x /usr/local/bin/docker-compose
 ```
 
 
-### Step 2 Deploy an OAI 5G network
+## Step 2 Deploy an OAI 5G network
 
 
-#### 2.1 Clone Repositories
+### 2.1 Clone Repositories
 
 Clone the OAI-5G and OAI-5G-Docker repos.
 
@@ -107,7 +107,7 @@ git clone https://github.com/5GSEC/OAI-5G-Docker.git
 
 You may also use OAI's official repositories from [here](https://gitlab.eurecom.fr/oai/openairinterface5g/). 
 
-#### 2.2 Compile the OAI gNB and nrUE binaries
+### 2.2 Compile the OAI gNB and nrUE binaries
 
 Check out the branch you need. This tutorial provides full guidance on deploying the 5G network with O-RAN compliance, so the following branch with be used:
 
@@ -135,7 +135,7 @@ Explanation of the arguments:
 
 The compilation takes a while. After a successful compilation, you will find `nr-softmodem` and `nr-uesoftmodem` under `<PATH_TO_OAI-5G>/cmake_targets/ran_build/build/`.
 
-#### 2.3 Deploy the 5GC
+### 2.3 Deploy the 5GC
 
 Currently it uses version `v2.0.1` of the [OAI's 5G core implementation](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-fed). Enter ```OAI-5G-Docker/<config_folder>```, e.g., nr-rfsim if you deploy a RF SIM 5G network. Then run:
 
@@ -168,7 +168,7 @@ To undeploy the 5GC, run:
 ```
 
 
-#### 2.4 Deploy the gNB
+### 2.4 Deploy the gNB
 
 You can create a copy of the `run.sh` script to your working folder with:
 
@@ -205,8 +205,24 @@ It can be safely ignored at this momment since we haven't deployed the nRT-RIC y
 
 The run-time logs and pcaps are automatically saved to the paths specified by the `_log_path` and `_pcap_path` variables in the `run.sh` script.
 
+#### CU / DU Mode
 
-#### 2.5 Deploy (multiple) nrUEs
+OAI also provides the option to run the gNB as separated CU and DU nodes with 7.2x split. We have also prepared corresponding configs (in the same folder with other gNB configs) for such a deployment.
+
+To run the OAI CU node:
+
+```
+./run.sh gnb-cu rfsim
+```
+
+To run the OAI DU node:
+
+```
+./run.sh gnb-du rfsim
+```
+
+
+### 2.5 Deploy (multiple) nrUEs
 
 Open a new terminal and run:
 
@@ -243,25 +259,25 @@ PING lemonde.map.fastly.net (146.75.82.217) from 12.1.1.5 oaitun_ue1: 56(84) byt
 64 bytes from 146.75.82.217 (146.75.82.217): icmp_seq=5 ttl=49 time=20.2 ms
 ```
 
-## Step 3 Deploy and Connect the gNB with a nRT-RIC
+# Step 3 Deploy and Connect the gNB with a nRT-RIC
 
 Follow this [guide](https://github.com/5GSEC/5G-Spector/wiki/O%E2%80%90RAN-SC-RIC-Deployment-Guide) to deploy the OSC near-RT RIC and adapt the gNB config accordingly.
 
 
-## Compile and Deploy a 5G network w/ SDRs (USRP B210s)
+# Compile and Deploy a 5G network w/ SDRs (USRP B210s)
 
-### Compilation
+## Compilation
 
 Run the compilation command: ```./build_oai -I --gNB --nrUE --build-ric-agent -w USRP --ninja```
 
 This command has used the option ```-w USRP``` instead of ```-W SIMU```
 
-### Deployment
+## Deployment
 
 Similar to the RF SIM deployment, but use the ```nr-usrp``` config folder. Remove the ```rfsim``` argument when running the gNB and nrUE.
 
 
-## Exploitation Testing
+# Exploitation Testing
 
 OAI-5G (https://github.com/5GSEC/OAI-5G) contains two branches for demonstrating a number of Layer-3 attacks (see https://github.com/5GSEC/OAI-5G/blob/lte.attack/common/attacks/attack_cliopts.h and the 5G-Spector paper for the options). They can run on both LTE networks and 5G networks. 
 
@@ -296,7 +312,7 @@ Again, please refer to https://github.com/5GSEC/OAI-5G/blob/lte.attack/common/at
 
 
 
-## Vendor-Agnostic E2 Agent
+# Vendor-Agnostic E2 Agent
 
 We are currently working towards a fully vendor-agnostic E2 agent that works with any gNB vendors and versions. Please stay tuned.
 
