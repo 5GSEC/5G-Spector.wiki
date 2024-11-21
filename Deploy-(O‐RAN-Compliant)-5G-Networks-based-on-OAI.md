@@ -109,6 +109,8 @@ You may also use OAI's official repositories from [here](https://gitlab.eurecom.
 
 ### 2.2 Compile the OAI gNB and nrUE binaries
 
+(**Note:** If you wish to use Docker-based deployment for the gNB and nrUE, you can **skip** this part)
+
 Check out the branch you need. This tutorial provides full guidance on deploying the 5G network with O-RAN compliance, so the following branch with be used:
 
 ```
@@ -149,16 +151,17 @@ Wait to verify OAI 5GC deployment (all containers up and in `healthy` status):
 
 ```
 $ docker ps -a
-CONTAINER ID   IMAGE                                       COMMAND                  CREATED         STATUS                   PORTS                          NAMES
-17d5e73a9e62   oaisoftwarealliance/oai-smf:v2.0.1       "/openair-smf/bin/oa…"   7 minutes ago   Up 6 minutes (healthy)     80/tcp, 8080/tcp, 8805/udp                    oai-smf
-13ee6f47280b   oaisoftwarealliance/oai-amf:v2.0.1       "/openair-amf/bin/oa…"   7 minutes ago   Up 6 minutes (healthy)     80/tcp, 8080/tcp, 9090/tcp, 38412/sctp        oai-amf
-85b9a957ae11   oaisoftwarealliance/oai-ausf:v2.0.1      "/openair-ausf/bin/o…"   7 minutes ago   Up 6 minutes (healthy)     80/tcp, 8080/tcp                              oai-ausf
-a78f7ce0c98d   oaisoftwarealliance/oai-udm:v2.0.1       "/openair-udm/bin/oa…"   7 minutes ago   Up 6 minutes (healthy)     80/tcp, 8080/tcp                              oai-udm
-1a548e17e4d6   oaisoftwarealliance/oai-udr:v2.0.1       "/openair-udr/bin/oa…"   7 minutes ago   Up 6 minutes (healthy)     80/tcp, 8080/tcp                              oai-udr
-c18238fb70c2   mysql:8.0                                "docker-entrypoint.s…"   7 minutes ago   Up 7 minutes (healthy)     3306/tcp, 33060/tcp                           mysql
-e60362aa295c   oaisoftwarealliance/trf-gen-cn5g:jammy   "/bin/bash -c ' ip r…"   7 minutes ago   Up 7 minutes (healthy)                                                   oai-ext-dn
-b7f09a712064   oaisoftwarealliance/oai-nrf:v2.0.1       "/openair-nrf/bin/oa…"   7 minutes ago   Up 7 minutes (healthy)     80/tcp, 8080/tcp, 9090/tcp                    oai-nrf
-033db6ebde0e   oaisoftwarealliance/ims:latest           "asterisk -fp"           3 weeks ago     Up 3 weeks (healthy)                                                     ims
+CONTAINER ID   IMAGE                                    COMMAND                  CREATED         STATUS                   PORTS                                         NAMES
+8f2976d7a951   oaisoftwarealliance/oai-upf:v2.0.1       "/openair-upf/bin/oa…"   2 minutes ago   Up 2 minutes (healthy)   2152/udp, 8805/udp                            oai-upf
+bab63b124a97   oaisoftwarealliance/oai-smf:v2.0.1       "/openair-smf/bin/oa…"   2 minutes ago   Up 2 minutes (healthy)   80/tcp, 8080/tcp, 8805/udp                    oai-smf
+d53123ab3c70   oaisoftwarealliance/oai-amf:v2.0.1       "/openair-amf/bin/oa…"   2 minutes ago   Up 2 minutes (healthy)   80/tcp, 8080/tcp, 9090/tcp, 38412/sctp        oai-amf
+edbe18ff9ecb   oaisoftwarealliance/oai-ausf:v2.0.1      "/openair-ausf/bin/o…"   2 minutes ago   Up 2 minutes (healthy)   80/tcp, 8080/tcp                              oai-ausf
+f1ab3cb4d704   oaisoftwarealliance/oai-udm:v2.0.1       "/openair-udm/bin/oa…"   2 minutes ago   Up 2 minutes (healthy)   80/tcp, 8080/tcp                              oai-udm
+018dbecfeec6   oaisoftwarealliance/oai-udr:v2.0.1       "/openair-udr/bin/oa…"   3 minutes ago   Up 2 minutes (healthy)   80/tcp, 8080/tcp                              oai-udr
+60a8fbe197f7   mysql:8.0                                "docker-entrypoint.s…"   3 minutes ago   Up 2 minutes (healthy)   3306/tcp, 33060/tcp                           mysql
+3d51306310d4   oaisoftwarealliance/trf-gen-cn5g:jammy   "/bin/bash -c ' ip r…"   3 minutes ago   Up 2 minutes (healthy)                                                 oai-ext-dn
+2b3e4555d296   oaisoftwarealliance/ims:latest           "asterisk -fp"           3 minutes ago   Up 2 minutes (healthy)                                                 ims
+d975122be568   oaisoftwarealliance/oai-nrf:v2.0.1       "/openair-nrf/bin/oa…"   3 minutes ago   Up 2 minutes (healthy)   80/tcp, 8080/tcp, 9090/tcp                    oai-nrf
 ```
 
 To undeploy the 5GC, run:
@@ -170,7 +173,11 @@ To undeploy the 5GC, run:
 
 ### 2.4 Deploy the gNB
 
-You can create a copy of the `run.sh` script to your working folder with:
+There are two deployment strategies: (1) Bare-metal deployment and (2) Docker-based deployment. Docker-based deployment will use OAI's official gNB images (so you don't have to compile the gNB binaries) while bare-metal deployment allows more flexibility such as running a locally modified gNB. Below we provide both options and will first start with bare-metal deployment using our extended OAI gNB version with E2 RIC and MobiFlow support.
+
+#### Bare-metal Deployment
+
+First, you should create a copy of the `run.sh` script to your working folder with:
 
 ```
 cp OAI-5G-Docker/run.sh ~/
@@ -221,8 +228,35 @@ To run the OAI DU node:
 sudo ./run.sh gnb-du rfsim
 ```
 
+#### Docker-based deployment
+
+Alternatively, you could also deploy the gNB as docker containers. We use OAI's official docker images. To deploy the gNB in RF simulation mode and CU DU split, execute:
+
+```
+cd nr-rfsim
+./run_gnb_f1.sh
+```
+
+This will create two docker containers for gNB CU and DU:
+
+```
+CONTAINER ID   IMAGE                                    COMMAND                  CREATED          STATUS                    PORTS                                         NAMES
+c2da8c16e798   oaisoftwarealliance/oai-gnb:v2.1.0       "/opt/oai-gnb/bin/en…"   27 seconds ago   Up 22 seconds (healthy)                                                 rfsim5g-oai-du
+9fdcdfdf85cd   oaisoftwarealliance/oai-gnb:v2.1.0       "/opt/oai-gnb/bin/en…"   28 seconds ago   Up 24 seconds (healthy)                                                 rfsim5g-oai-cu
+```
+
+To undeploy, execute:
+
+```
+./kill_ran.sh
+```
+
 
 ### 2.5 Deploy (multiple) nrUEs
+
+The deployment of nrUE also supports (1) bare-metal deployment and (2) docker-based deployment. Please use the same deployment method as the gNB.
+
+#### Bare-metal Deployment
 
 Open a new terminal and run:
 
@@ -258,6 +292,32 @@ PING lemonde.map.fastly.net (146.75.82.217) from 12.1.1.5 oaitun_ue1: 56(84) byt
 64 bytes from 146.75.82.217 (146.75.82.217): icmp_seq=4 ttl=49 time=22.8 ms
 64 bytes from 146.75.82.217 (146.75.82.217): icmp_seq=5 ttl=49 time=20.2 ms
 ```
+
+#### Docker-based deployment
+
+Enter the folder and execute:
+
+```
+cd nr-rfsim
+./run_nrue.sh
+```
+
+This will create multiple nrUE containers with different user profiles:
+
+```
+CONTAINER ID   IMAGE                                    COMMAND                  CREATED              STATUS                        PORTS                                         NAMES
+7584d6247672   oaisoftwarealliance/oai-nr-ue:v2.1.0     "/opt/oai-nr-ue/bin/…"   54 seconds ago       Up 49 seconds (healthy)                                                     rfsim5g-oai-nr-ue-1
+95cbbcc7a199   oaisoftwarealliance/oai-nr-ue:v2.1.0     "/opt/oai-nr-ue/bin/…"   About a minute ago   Up 59 seconds (healthy)                                                     rfsim5g-oai-nr-ue-0
+```
+
+Similarity, you could login to the UE containers through `docker exec -it rfsim5g-oai-nr-ue-0 bash` to verify the connectivity.
+
+To undeploy the UE containers:
+
+```
+./kill_ue.sh
+```
+
 
 # Step 3 Deploy and Connect the gNB with a nRT-RIC
 
