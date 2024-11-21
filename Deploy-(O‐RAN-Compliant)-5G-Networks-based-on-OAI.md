@@ -28,7 +28,7 @@ With OAI-5G, you can deploy eNB / gNB / UE / nrUE. Please pick the corresponding
 ## OAI-5G-Docker
 OAI-5G-Docker (https://github.com/5GSEC/OAI-5G-Docker). This repo contains the necessary configuration files to quickly deploy a 5G network, e.g., locally via RFSIM or USRP, or on Colosseum.
 
-All running instructions are integrated into a single bash script **run.sh** (https://github.com/5GSEC/OAI-5G-Docker/blob/master/run.sh). There are four different folders with the corresponding pre-defined configurations at the root of OAI-5G-Docker (to save your time):
+All running instructions are integrated into a single bash script [run.sh](https://github.com/5GSEC/OAI-5G-Docker/blob/master/run.sh). There are four different folders with the corresponding pre-defined configurations at the root of OAI-5G-Docker (to save your time):
 
 - ***lte-rfsim***: RF simulated LTE network (no SDR, or USRP required)
 - ***lte-usrp***: RF-based LTE network (works on USRPs)
@@ -37,7 +37,7 @@ All running instructions are integrated into a single bash script **run.sh** (ht
 
 It can also be used to run different attack variants (check the script for details).
 
-**Before you use this script, please make sure you have the following paths in run.sh pointing to the correct folders**
+**Before you use this script, please make sure you have the following paths in [run.sh](https://github.com/5GSEC/OAI-5G-Docker/blob/master/run.sh) pointing to the correct folders**
 
 ```
 _oai_root=/root/OAI-5G
