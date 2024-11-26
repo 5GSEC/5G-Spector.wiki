@@ -357,7 +357,7 @@ cd cmake_targets
 
 For 5G networks, run:
 ```
-git checkout nr.attack
+git checkout nr.attack.v2.1.0
 cd cmake_targets
 ./build_oai --nrUE -w SIMU --ninja --noavx512
 ``` 
