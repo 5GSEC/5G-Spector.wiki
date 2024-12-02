@@ -368,8 +368,17 @@ You can then use the ```run.sh``` script to run the attacks, by specifying the a
 ./run.sh rfsim nr-attack --bts-attack 300 --bts-delay 100
 ```
 
-Again, please refer to https://github.com/5GSEC/OAI-5G/blob/lte.attack/common/attacks/attack_cliopts.h to learn about the supported exploits.
+Below are the supported attack parameters:
 
+| Attack                   | Example Parameters                                     | Description                                                                                                                                                                                                    |
+|--------------------------|--------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| BTS Resource Depletion   | `--bts-attack <level> --bts-delay <delay> [--rrc-911]` | `--bts-attack >= 5`: create unique IMSI for each attack session <br> `--bts-delay <delay>`: specify the delay in ms for each attack session <br> `--rrc-911`: boolean argument to specify emergency attachment |
+| Blind DoS                | `--blind-dos-attack <level> --RRC-TMSI <tmsi>`         | `--blind-dos-attack == 1`: launch blind DoS attack <br> `--RRC-TMSI <tmsi>`: specify the TMSI (decimal) value used for UE attachment                                                                           |
+| Downlink DoS             | `--dnlink-dos-attack <level>`                          | `dnlink-dos-attack == 1`: Variant 1: replace Authentication Request with Registration Reject                                                                                                                   |
+| Uplink DoS               | `--uplink-dos-attack <level>`                          | `uplink-dos-attack == 1`: Variant 1: encode service request with invalid MAC                                                                                                                                   |
+| Null Cipher & Integrity  | `--null-cipher-integ <level>`                          | `null-cipher-integ == 1`: Variant 1: overwrite RRC SECURITY_MODE_COMPLETE -> SECURITY_MODE_FAILURE <br> `null-cipher-integ == 2`: Variant 2: overwrite NAS SECURITY_MODE_COMPLETE -> SECURITY_MODE_REJECT      |
+| Downlink IMSI Extraction | `--dnlink-imsi-extr <level>`                           | `dnlink-imsi-extr == 1`: Variant 1: replacing Authentication Request with Identity Request (IMSI)                                                                                                              |
+| Uplink IMSI Extraction   | `--uplink-imsi-extr <level>`                           | `uplink-imsi-extr == 1`: Variant 1: insert invalid S-TMSI in registration request                                                                                                                              |                                                                               |
 
 
 # Vendor-Agnostic E2 Agent
