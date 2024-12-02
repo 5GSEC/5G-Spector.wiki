@@ -484,8 +484,6 @@ $ cd ../
 $ ./build.sh
 ```
 
-**Currently, you need to start the gNB and let it complete the E2 setup procedure first, then run the xApp that subscribes to the gNB.**
-
 Deploy
 
 ```
