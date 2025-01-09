@@ -979,6 +979,8 @@ If you want to undeploy the pods, use `kubectl delete -f`, or `kubeadm reset` to
 
 # TroubleShooting
 
+Common issues for k8s deployment.
+
 ## CoreDNS Pods not Ready
 
 If coredns pods are not running
@@ -994,6 +996,31 @@ with error logs like `Kubernetes API connection failure`. Add an iptable rule:
 iptables -A INPUT -p tcp -m tcp --dport 6443 -j ACCEPT
 ```
 
+## Connection refused
+
+Example error logs:
+
+```
+The connection to the server <IP>:6443 was refused - did you specify the right host or port?
+```
+
+It could be due to the configuration issues of `containerd`. One solution is to regenerate the config with:
+
+```
+containerd config default | tee /etc/containerd/config.toml
+```
+
+Make sure `SystemdCgroup` field in the `config.toml` file is set to be `true`.
+
+
+## Run kubelet as non-root user
+
+```
+mkdir -p /home/$USER/.kube
+sudo cp -i /etc/kubernetes/admin.conf /home/$USER/.kube/config
+sudo chown $USER:$USER /home/$USER/.kube/config
+export KUBECONFIG=/home/$USER/.kube/config
+```
 
 # Useful Links
 
