@@ -758,7 +758,7 @@ NAME                                                         READY   STATUS    R
 statefulset-ricplt-dbaas-server-0                            1/1     Running   0          100m
 ```
 
-After logging into the container, you can use some command line tools to query the databases:
+After logging into the container (you may use `kubectl exec -it statefulset-ricplt-dbaas-server-0 -n ricplt sh`), you can use some command line tools to query the databases:
 
 ```
 # sdlcli -h
